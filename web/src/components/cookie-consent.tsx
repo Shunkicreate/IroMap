@@ -52,18 +52,34 @@ export function CookieConsent() {
         >
           <div className={styles.content}>
             <h2 id="analytics-consent-title">{t("consentTitle")}</h2>
-            <p>{t("consentPurpose")}</p>
-            <p>{t("consentData")}</p>
-            <p>{t("consentChoice")}</p>
-            <p>{t("consentSource")}</p>
-            <div className={styles.meta}>
-              <Link href="/privacy">{t("consentDetails")}</Link>
-              <a href="https://github.com/Shunkicreate/IroMap">{t("consentSourceLink")}</a>
-              <span>{t("consentVersion", { version: analyticsConsentVersion })}</span>
-            </div>
-            {hasStorageError ? <p role="alert">{t("consentStorageError")}</p> : null}
+            <p>{t("consentSummary")}</p>
+            <p className={styles.optional}>{t("consentOptional")}</p>
+            <details className={styles.details} data-analytics-mode="consent">
+              <summary data-analytics-mode="consent">{t("consentDisclosure")}</summary>
+              <div className={styles.explanation}>
+                <h3>{t("privacyPurposeTitle")}</h3>
+                <p>{t("consentPurpose")}</p>
+                <h3>{t("privacyDataTitle")}</h3>
+                <p>{t("consentData")}</p>
+                <h3>{t("privacyStorageTitle")}</h3>
+                <p>{t("privacyStorage")}</p>
+                <h3>{t("privacyWithdrawalTitle")}</h3>
+                <p>{t("consentChoice")}</p>
+                <p>{t("consentSource")}</p>
+                <div className={styles.meta}>
+                  <Link href="/privacy">{t("consentDetails")}</Link>
+                  <a href="https://github.com/Shunkicreate/IroMap">{t("consentSourceLink")}</a>
+                  <span>{t("consentVersion", { version: analyticsConsentVersion })}</span>
+                </div>
+              </div>
+            </details>
           </div>
           <div className={styles.actions}>
+            {hasStorageError ? (
+              <p className={styles.storageError} role="alert">
+                {t("consentStorageError")}
+              </p>
+            ) : null}
             <button type="button" data-analytics-mode="consent" onClick={() => choose("granted")}>
               {t("consentAccept")}
             </button>

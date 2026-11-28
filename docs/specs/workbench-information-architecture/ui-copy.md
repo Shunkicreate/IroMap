@@ -2799,10 +2799,37 @@
 
 - 区分: 画面表示の標準案。
 - 対応要素: N-00。
-- 標準 ja: アクセス解析へのご協力のお願い
+- 標準 ja: サービス改善のためのアクセス解析
 - 標準 en: Help us improve IroMap
 - 目的: アクセス解析の選択と説明を明確にする。
 - 背景: 最新の説明への明示同意を必要とし、拒否・撤回の選択を保証する。
+
+### consentSummary
+
+- 区分: 画面表示の標準案。
+- 対応要素: N-00。
+- 標準 ja: Cookieを使い、操作情報をGA4に送信します。
+- 標準 en: We send interaction data to GA4 using cookies.
+- 目的: 要点を短く示し、詳しい説明を任意に開けるようにする。
+- 背景: iPhoneでも同意と拒否の選択を常に操作できる。
+
+### consentOptional
+
+- 区分: 画面表示の標準案。
+- 対応要素: N-00。
+- 標準 ja: 同意しなくても全機能を使えます。
+- 標準 en: All features are available without consent.
+- 目的: 要点を短く示し、詳しい説明を任意に開けるようにする。
+- 背景: iPhoneでも同意と拒否の選択を常に操作できる。
+
+### consentDisclosure
+
+- 区分: 画面表示の標準案。
+- 対応要素: N-00。
+- 標準 ja: 詳しい説明
+- 標準 en: Read the details
+- 目的: 要点を短く示し、詳しい説明を任意に開けるようにする。
+- 背景: iPhoneでも同意と拒否の選択を常に操作できる。
 
 ### consentPurpose
 

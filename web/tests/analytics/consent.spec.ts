@@ -216,6 +216,7 @@ test("consent choices remain usable at supported screen widths without moving th
 
 test("the consent banner and privacy page link to the public implementation", async ({ page }) => {
   await page.goto("/");
+  await page.locator("#analytics-consent summary").click();
   await expect(
     page.locator('#analytics-consent a[href="https://github.com/Shunkicreate/IroMap"]')
   ).toHaveText("公開リポジトリ（GitHub）");
@@ -233,4 +234,26 @@ test("the consent banner and privacy page link to the public implementation", as
   await expect(page.getByRole("main")).toContainText(
     "変更後の取扱いを始める前に改めて同意を確認します"
   );
+});
+
+test("details support keyboard toggling and enlarged text without granting consent", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/");
+  await page.addStyleTag({ content: "html { font-size: 200%; }" });
+  const banner = page.locator("#analytics-consent");
+  const toggle = banner.locator("summary");
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(banner.locator("details")).toHaveAttribute("open", "");
+  await banner.getByRole("link", { name: "公開リポジトリ（GitHub）" }).scrollIntoViewIfNeeded();
+  for (const name of ["同意する", "同意しない"]) {
+    await expect(banner.getByRole("button", { name, exact: true })).toBeInViewport({ ratio: 1 });
+  }
+  expect(await eventCount(page)).toBe(0);
+  await toggle.focus();
+  await page.keyboard.press("Space");
+  await expect(banner.locator("details")).not.toHaveAttribute("open", "");
+  await page.getByRole("button", { name: "同意しない", exact: true }).click();
 });

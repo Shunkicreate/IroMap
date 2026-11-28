@@ -28,11 +28,14 @@
   z-index: 100;
   inset: auto 0 0;
   display: grid;
-  gap: 1rem;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.75rem;
   max-block-size: 75svh;
-  overflow-y: auto;
-  padding: 1.25rem max(1rem, calc((100% - 76rem) / 2));
-  padding-block-end: max(1.25rem, env(safe-area-inset-bottom));
+  max-block-size: 75dvh;
+  overflow: hidden;
+  padding: 1rem max(1rem, env(safe-area-inset-right), calc((100% - 76rem) / 2))
+    max(1rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left), calc((100% - 76rem) / 2));
   border-block-start: 0.0625rem solid var(--border);
   background: var(--card);
   color: var(--foreground);
@@ -44,12 +47,64 @@
 
 .content {
   display: grid;
+  align-content: start;
   gap: 0.5rem;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
 }
 
 .content h2 {
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: 700;
+}
+
+.optional {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+
+.details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-block-size: 2.75rem;
+  padding: 0.5rem 0.25rem;
+  list-style: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.details summary::-webkit-details-marker {
+  display: none;
+}
+
+.details summary::after {
+  flex-shrink: 0;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  margin-inline-end: 0.25rem;
+  border-inline-end: 0.125rem solid currentcolor;
+  border-block-end: 0.125rem solid currentcolor;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.details[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.explanation {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 0.75rem;
+  border-block-start: 0.0625rem solid var(--border);
+}
+
+.explanation h3 {
+  margin-block-start: 0.5rem;
+  font-weight: 600;
 }
 
 .meta {
@@ -60,13 +115,22 @@
 }
 
 .actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
+  border-block-start: 0.0625rem solid var(--border);
+  padding-block-start: 0.75rem;
+}
+
+.storageError {
+  grid-column: 1 / -1;
+}
+
+.actions button:last-child:nth-of-type(3) {
+  grid-column: 1 / -1;
 }
 
 .actions button {
-  flex: 1 1 8rem;
   min-block-size: 2.75rem;
   padding: 0.5rem 1rem;
   border: 0.0625rem solid var(--border);
@@ -82,25 +146,20 @@
 }
 
 .actions button:focus-visible,
-.settingsButton:focus-visible {
+.settingsButton:focus-visible,
+.details summary:focus-visible {
   outline: 0.125rem solid var(--ring);
   outline-offset: 0.1875rem;
 }
 
 @media (min-width: 64rem) {
   .banner {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 2rem;
-  }
-
-  .actions {
-    min-inline-size: 12rem;
-    flex-direction: column;
-  }
-
-  .actions button {
-    flex: 0 0 auto;
+    inset-inline: auto 1.5rem;
+    inset-block-end: 1.5rem;
+    inline-size: 32rem;
+    padding: 1.25rem;
+    border: 0.0625rem solid var(--border);
+    border-radius: 0.75rem;
   }
 }
 

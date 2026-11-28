@@ -1768,9 +1768,11 @@
 - 開示区分: 初回・旧版・期限切れ、設定を開いたとき。
 - 内容:
   - 取得情報と送信の実装を確認できる公開リポジトリへの案内。
-  - 目的・取得情報・説明バージョン・同意・拒否・保存失敗の案内。
+  - 目的・操作情報のGA4送信・Cookie利用・拒否しても利用できる旨を短く常時表示。
+  - トグルで開閉する詳細に、取得情報・保存期間・撤回・実装へのリンク・説明バージョンを置く。
+  - 同意・拒否・保存失敗は詳細のスクロール領域と分け、画面内に残す。
 - 根拠区分: 本人の依頼に基づくアクセス解析同意の追加。
-- 文言ID: `consentSource`、`consentSourceLink`、`consentTitle`、`consentPurpose`、`consentData`、`consentChoice`、`consentVersion`、`consentAccept`、`consentReject`、`consentClose`、`consentStorageError`。
+- 文言ID: `consentSummary`、`consentOptional`、`consentDisclosure`、`consentSource`、`consentSourceLink`、`consentTitle`、`consentPurpose`、`consentData`、`consentChoice`、`consentVersion`、`consentAccept`、`consentReject`、`consentClose`、`consentStorageError`。
 
 ## N-01 Cookie設定
 

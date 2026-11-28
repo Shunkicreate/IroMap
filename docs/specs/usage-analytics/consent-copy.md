@@ -19,8 +19,23 @@ Cookie識別子・端末情報の説明と両立させる。公開リポジト�
 
 ### consentTitle
 
-- ja: アクセス解析へのご協力のお願い
+- ja: サービス改善のためのアクセス解析
 - en: Help us improve IroMap
+
+### consentSummary
+
+- ja: Cookieを使い、操作情報をGA4に送信します。
+- en: We send interaction data to GA4 using cookies.
+
+### consentOptional
+
+- ja: 同意しなくても全機能を使えます。
+- en: All features are available without consent.
+
+### consentDisclosure
+
+- ja: 詳しい説明
+- en: Read the details
 
 ### consentPurpose
 
