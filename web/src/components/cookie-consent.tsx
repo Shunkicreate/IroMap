@@ -52,7 +52,11 @@ export function CookieConsent() {
         >
           <div className={styles.content}>
             <h2 id="analytics-consent-title">{t("consentTitle")}</h2>
-            <p>{t("consentSummary")}</p>
+            <p>
+              {t("consentSummary")}
+              <br />
+              {t("consentUse")}
+            </p>
             <p className={styles.optional}>{t("consentOptional")}</p>
             <details className={styles.details} data-analytics-mode="consent">
               <summary data-analytics-mode="consent">{t("consentDisclosure")}</summary>
@@ -80,11 +84,11 @@ export function CookieConsent() {
                 {t("consentStorageError")}
               </p>
             ) : null}
-            <button type="button" data-analytics-mode="consent" onClick={() => choose("granted")}>
-              {t("consentAccept")}
-            </button>
             <button type="button" data-analytics-mode="consent" onClick={() => choose("denied")}>
               {t("consentReject")}
+            </button>
+            <button type="button" data-analytics-mode="consent" onClick={() => choose("granted")}>
+              {t("consentAccept")}
             </button>
             {consent ? (
               <button

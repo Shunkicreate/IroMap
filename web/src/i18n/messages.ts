@@ -4,9 +4,10 @@ export const i18nDefaultLocale: I18nLocale = "ja";
 
 export const i18nMessages = {
   ja: {
-    consentTitle: "サービス改善のためのアクセス解析",
-    consentSummary: "Cookieを使い、操作情報をGA4に送信します。",
-    consentOptional: "同意しなくても全機能を使えます。",
+    consentTitle: "サービス改善のためのお願い",
+    consentSummary: "Cookieを使い、操作情報を送信します。",
+    consentUse: "取得した情報は、サービス改善にのみ利用します。",
+    consentOptional: "同意しなくても全機能を利用できます。",
     consentDisclosure: "詳しい説明",
     consentSource: "取得する情報や送信の仕組みは、公開リポジトリで確認できます。",
     consentSourceLink: "公開リポジトリ（GitHub）",
@@ -256,7 +257,8 @@ export const i18nMessages = {
   },
   en: {
     consentTitle: "Help us improve IroMap",
-    consentSummary: "We send interaction data to GA4 using cookies.",
+    consentSummary: "We use cookies to send interaction data.",
+    consentUse: "This data is used only to improve the service.",
     consentOptional: "All features are available without consent.",
     consentDisclosure: "Read the details",
     consentSource:

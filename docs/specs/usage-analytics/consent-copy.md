@@ -19,17 +19,22 @@ Cookie識別子・端末情報の説明と両立させる。公開リポジト�
 
 ### consentTitle
 
-- ja: サービス改善のためのアクセス解析
+- ja: サービス改善のためのお願い
 - en: Help us improve IroMap
 
 ### consentSummary
 
-- ja: Cookieを使い、操作情報をGA4に送信します。
-- en: We send interaction data to GA4 using cookies.
+- ja: Cookieを使い、操作情報を送信します。
+- en: We use cookies to send interaction data.
+
+### consentUse
+
+- ja: 取得した情報は、サービス改善にのみ利用します。
+- en: This data is used only to improve the service.
 
 ### consentOptional
 
-- ja: 同意しなくても全機能を使えます。
+- ja: 同意しなくても全機能を利用できます。
 - en: All features are available without consent.
 
 ### consentDisclosure
@@ -102,7 +107,7 @@ Cookie識別子・端末情報の説明と両立させる。公開リポジト�
 
 - 計測内容の変更: 上記の同意範囲内で機能・操作・イベントを追加・変更できる。新しい送信先への提供など同意範囲を超える変更は、説明更新と事前の再同意を必要とする。
 
-- 提供者・目的: IroMapによるサービス改善のためのアクセス解析。Google アナリティクス（GA4）を使用する。
+- 提供者・目的: IroMapによるサービス改善のためのお願い。Google アナリティクス（GA4）を使用する。
 - 取得対象: ボタンクリック、スクロール到達、機能利用、操作順・時刻・所要時間、Cookie識別情報、端末・ブラウザー情報、閲覧ページ。Googleへの通信時にIPアドレスなども送信される。
 - 対象外: 画像データ・ファイル名・色値・クリップボード内容・氏名・メールアドレスをアクセス解析イベントに送らない。画像分析APIへの画像送信とは区別する。
 - 保存: 判断・説明バージョン・日時はこのブラウザーのローカルストレージに365日（1年）。GA Cookieは最長365日（1年）で自動延長しない。操作順の一時保存は同じタブ内で最終計測から30分。

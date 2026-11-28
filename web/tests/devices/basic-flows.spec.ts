@@ -4,7 +4,13 @@ import { getPanel, getSliceCanvas } from "../e2e/helpers";
 import { analyticsConsentStorageKey } from "../../src/lib/analytics-consent";
 
 async function expectChoicesInViewport(banner: Locator) {
-  for (const name of ["同意する", "同意しない"]) {
+  const reject = await banner
+    .getByRole("button", { name: "同意しない", exact: true })
+    .boundingBox();
+  const accept = await banner.getByRole("button", { name: "同意する", exact: true }).boundingBox();
+  expect(reject!.x + reject!.width).toBeLessThan(accept!.x);
+  expect(reject!.y).toBe(accept!.y);
+  for (const name of ["同意しない", "同意する"]) {
     const button = banner.getByRole("button", { name, exact: true });
     await expect(button).toBeInViewport({ ratio: 1 });
     await button.click({ trial: true });
@@ -20,10 +26,15 @@ test("consent stays compact and choices stay reachable while reading details", a
   const banner = page.locator("#analytics-consent");
   const details = banner.locator("details");
   const toggle = details.locator("summary");
-  await expect(banner).toContainText("同意しなくても全機能を使えます");
+  await expect(
+    banner.getByRole("heading", { name: "サービス改善のためのお願い", exact: true })
+  ).toBeVisible();
+  await expect(banner).toContainText("Cookieを使い、操作情報を送信します。");
+  await expect(banner).toContainText("取得した情報は、サービス改善にのみ利用します。");
+  await expect(banner).toContainText("同意しなくても全機能を利用できます。");
   await expect(details).not.toHaveAttribute("open", "");
   await expect(details.getByText("利用目的とサービス", { exact: true })).toBeHidden();
-  expect((await banner.boundingBox())!.height).toBeLessThanOrEqual(250);
+  expect((await banner.boundingBox())!.height).toBeLessThanOrEqual(280);
   await expectChoicesInViewport(banner);
   await page.screenshot({ path: testInfo.outputPath("consent-compact.png") });
   await toggle.click();

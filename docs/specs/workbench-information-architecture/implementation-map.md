@@ -2252,6 +2252,12 @@
 - 実装キー: `consentSummary`。
 - 参照元: `web/src/components/cookie-consent.tsx`。
 
+### consentUse
+
+- 文言ID: `consentUse`。
+- 実装キー: `consentUse`。
+- 参照元: `web/src/components/cookie-consent.tsx`。
+
 ### consentOptional
 
 - 文言ID: `consentOptional`。

@@ -255,5 +255,9 @@ test("details support keyboard toggling and enlarged text without granting conse
   await toggle.focus();
   await page.keyboard.press("Space");
   await expect(banner.locator("details")).not.toHaveAttribute("open", "");
+  await page.keyboard.press("Tab");
+  await expect(banner.getByRole("button", { name: "同意しない", exact: true })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(banner.getByRole("button", { name: "同意する", exact: true })).toBeFocused();
   await page.getByRole("button", { name: "同意しない", exact: true }).click();
 });
