@@ -12,6 +12,8 @@
 - `docs/development/branch-rules.md`: ブランチ運用ルールと GitHub 品質ゲート
 - `docs/development/codex-rules.md`: Codex Rules の設計・運用方針
 - `docs/development/performance-benchmark.md`: ローカル性能計測手順と基準値
+- [利用状況・導線・時系列の計測](usage-analytics.md): GA4 の設定、イベント追加、CI、BigQuery の操作ログ
+- [PRでの画面別E2E確認](device-e2e.md): iPhone縦横、PC 16:9、Mac相当で基本操作を確認する
 
 ## 2. 基本原則
 
@@ -53,6 +55,9 @@
 ### PR
 
 - PR には対応するドキュメントを明記する（`spec.md` / `design.md` / `tasks.md` / `test-cases.md` / ADR）
+- UIを含むPRの作成・更新前に、ローカルで `pnpm --dir web run test:e2e:devices` を実行し、iPhone縦横・PC 16:9・Mac相当の結果を記録する。実機確認の有無を区別する（[手順](device-e2e.md)）。
+- PR本文の「画面別E2E（必須）」は全PRで省略せず記入する。UIに影響しない場合も対象外の理由を記載する。
+- 画面別E2Eの4構成は、変更箇所と確認に必要な操作状態のスクリーンショットをPR本文へ画像として貼り付ける。ローカル保存先だけの記載で済ませない。
 - レビューでは要求トレーサビリティとコミット粒度を確認する
 - 設計変更を含む場合は「設計レビュー方針」に従って確認する
 

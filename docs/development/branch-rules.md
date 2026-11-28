@@ -39,6 +39,17 @@ Codexアプリの管理worktreeも使用できる。配置パスによらず、G
   - `quality-gate`: e2e (Playwright)
   - `branch-name`: `feature/*` または `main` を検証
 
+ブラウザーを使う `e2e` と `performance` は `ubuntu-24.04` に固定する。
+Playwright 1.51.1 が対応しない Ubuntu 26.04 へ `ubuntu-latest` が更新されたため、
+ブラウザー導入前に失敗しないようにする。OSの更新はPlaywrightの対応確認と併せて行う。
+
+UIを含むPRは作成・更新前に、ローカルのPlaywrightで [画面別E2E](device-e2e.md) を実行し、4構成の結果をPR本文に記載する。
+画面別の4構成はCIやGit hooksの追加ゲートにせず、PRを作成・更新する際のローカル確認として運用する。
+PR本文の「画面別E2E（必須）」には実行日時・確認コミット・構成ごとの結果・実機確認の有無を必ず記入する。
+各構成のスクリーンショットもPR本文へ画像として貼り付ける。開閉・選択などで表示が変わる場合は、変更箇所の確認に必要な各状態を掲載する。
+UIに影響しないPRでも対象外の理由を記載し、この欄を省略しない。
+iPhoneとMacのWebKit自動確認は実機確認と区別し、未実行の構成と理由も明示する。
+
 ## 5. GitHub 推奨設定
 
 - Branch protection 対象: `main`
