@@ -22,7 +22,7 @@
 | 同じ画像の採取密度を変えて再解析する（TC-19） | 処理中は前回の結果を保ち、成功時に解析結果を入れ替える。選択色と対象の採取点IDは解除しない。 | 成功時に古い対象を解除する要求を満たさない。以前のIDが新しい採取点と同じ写真位置を示す保証はない。 |
 | 別の画像を選び、読み込みに失敗する（TC-18） | 解析前にプレビューを差し替え、旧URLを解放し、選択色とホバーを消す。別ファイルなら解析開始時に旧結果を消し、失敗時にエラーを設定する。 | 失敗時に元の作業へ戻れない。候補ファイルの解析が成功するまで以前の画像・結果・選択を保つ必要がある。 |
 
-### 照合した処理
+照合した処理を以下に示す。
 
 - [写真の点選択と印](../../../web/src/features/workbench/workbench-preview-panel.tsx) から [選択・画像差し替え・再解析](../../../web/src/features/workbench/color-workbench.tsx) の `handlePreviewSampleSelect`、`handleColorSelect`、`handleSourceFileSelected` と `loadTarget` を追った。
 - [色の近傍探索](../../../web/src/features/workbench/workbench-shared.ts) の `findNearestSampleByColor` は同じ区分の候補を使い、区分がなければ先頭256点を使う。色差は ΔE76 で比べる。画像全体の最近傍を保証しない。[採取点の確定](../../../web/src/domain/photo-analysis/selection/photo-analysis-selection.ts) は写真の点と色からの選択で対象数が異なる。
